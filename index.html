@@ -94,7 +94,7 @@
     <strong style="color:var(--ink);font-weight:500;">Chemistry</strong> (needs actual molecules, impurities, Le Chatelier's principle) and
     <strong style="color:var(--ink);font-weight:500;">Hormesis</strong> (a dose–response curve needing a real stressor present).
     <strong style="color:var(--ink);font-weight:500;">Biochemistry</strong> is kept, but only as a downstream <em>response</em> mechanism.
-    The three literal/weak/analogy quantum frameworks are merged into one row, with <strong style="color:var(--ink);font-weight:500;">Coherent domains (QED)</strong> split out separately at your request. Two rows are preliminary proposals rather than worked theories.
+    The three literal/weak/analogy quantum frameworks are merged into one row, with <strong style="color:var(--ink);font-weight:500;">Coherent domains (QED)</strong> split out separately for clarity. Two rows are preliminary proposals rather than worked theories.
   </div>
 </footer>
 <script>
@@ -198,7 +198,7 @@ const CLUSTERS=[
 const ORDER=CLUSTERS.flatMap(c=>c.ids);
 const EMAP=Object.fromEntries(EFFECTS.map(e=>[e.id,e]));
 const firstSet=new Set(CLUSTERS.map(c=>c.ids[0]));
-let head="<thead><tr><th class='corner' rowspan='2'>Theory ↓ &nbsp; Effect →</th>";
+let head="<thead><tr><th class='corner' rowspan='2'>Effect →<br>Theory ↓</th>";
 CLUSTERS.forEach(cl=>{head+=`<th class='cluster' colspan='${cl.ids.length}'>${cl.name}</th>`;});
 head+="</tr><tr>";
 ORDER.forEach(id=>{head+=`<th class='clk ${firstSet.has(id)?"cstart":""}' data-type='effect' data-id='${id}'>${EMAP[id].label}</th>`;});
@@ -230,7 +230,7 @@ function showInfo(type,id){
 function showCell(thId,efId){
  const th=THEORIES.find(x=>x.id===thId), ef=EFFECTS.find(x=>x.id===efId);
  const c=M[thId][efId];const r=RT[c[0]];
- const basis=c[2]==="sourced"?"Drawn from the cited source(s).":"Reasoned assessment — my own judgement, not lifted from a source. Worth your review.";
+ const basis=c[2]==="sourced"?"Drawn from the cited source(s).":"Reasoned assessment — Claude's automatic judgement, not lifted from a source. Worth your review.";
  panel.innerHTML=
    `<div class='kicker'>${th.label} &nbsp;×&nbsp; ${ef.label}</div>`+
    `<div class='verdict' style='background:${r[2]};color:${r[3]}'>${r[0]} &nbsp;${r[1]}</div>`+
